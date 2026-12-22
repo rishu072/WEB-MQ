@@ -1,4 +1,3 @@
-const lakdi = require('./other.js');
+const greetings = require("./hello.js");
 
-lakdi.sayhello();
-lakdi.saybye();
+module.exports = greetings;

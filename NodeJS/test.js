@@ -1,4 +1,4 @@
-const n=require('./app.js');
+const greetings = require("./other.js");
 
-n.saybye();
-n.sayhello();
+greetings.sayhello();
+greetings.saybye();

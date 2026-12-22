@@ -26,25 +26,30 @@ const data = fs.readFileSync(path.join(__dirname, "data.json"), "utf-8");
 
 
 const server = http.createServer((req,res)=>{
-    console.log(req.url)
+    console.log(req.url);
     
     if(req.url == "/home"){
+        res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(homepage);
     }
     else if(req.url == "/about"){
+        res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(aboutpage);
     }
     else if(req.url == "/course"){
+        res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(coursepage);
     }
-    else if(req.url == "/preivacy"){
+    else if(req.url == "/privacy" || req.url == "/preivacy"){
+        res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(privacypage);
     }
     else if(req.url == "/team"){
+        res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(teampage);
     }
     else if (req.url == "/data"){
-        res.writeHead(200,{"Content-Type":"application/json"});
+        res.writeHead(200,{"Content-Type":"application/json; charset=utf-8"});
         res.end(data);
     }
     else {
