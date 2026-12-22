@@ -4,14 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Courses</title>
+    <style>
+        div{
+            height: 100px;
+            width: 100px;
+            
+        }
+    </style>
 </head>
 <body>
     <h1>Course Page</h1>
-    <ul>
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-        <li>Node.js</li>
-    </ul>
+    <ul id="course-list"></ul>
+
+    <script>
+        let respons =  fetch("http://localhost:5001/data")
+            respons.then((response) => {
+                return response.json();
+            })
+            .then((data) => {
+                console.log(data)
+
+                courses.forEach((courses) => {
+                    let newdiv = document.currentElement('div')
+                    let string = `<p>course name : ${course.name}</p>
+                    <p>course description: ${courses.description}</p>
+                    <p>course price: ${course.price}</p>`
+                    newdiv.innerHTML = string
+                document.body.appendChild(newdiv)
+                });   
+            })
+    </script>
 </body>
 </html>
