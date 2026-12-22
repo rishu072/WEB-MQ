@@ -19,18 +19,15 @@ const fs = require("fs");
 const homepage = fs.readFileSync("index.html","utf-8");
 
 const server = http.createServer((req,res)=>{
-    if(req.url === "/"){
-        res.writeHead(200,{"Content-Type":"text/html"});
+    console.log(req.url)
+    
+    if(req.url == "/home"){
         res.end(homepage);
-    }else if(req.url === "/about"){
-        res.writeHead(200,{"Content-Type":"text/html"});
+    }else if(req.url == "/about"){
         res.end("<h1>About Page</h1>");
-    }   else{
-        res.writeHead(404,{"Content-Type":"text/html"});
-        res.end("<h1>Page Not Found</h1>");
-    }   
-
+    }
 })
 server.listen(5000,()=>{
     console.log("Server is listening on port 5000");
-})  
+})
+
