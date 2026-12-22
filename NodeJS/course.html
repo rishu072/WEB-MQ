@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Courses</title>
     <style>
-        div{
-            height: 100px;
-            width: 100px;
-            
+        .course {
+            border: 1px solid #ccc;
+            margin: 10px 0;
+            padding: 10px;
         }
     </style>
 </head>
@@ -17,22 +17,21 @@
     <ul id="course-list"></ul>
 
     <script>
-        let respons =  fetch("http://localhost:5001/data")
-            respons.then((response) => {
-                return response.json();
+        fetch("http://localhost:5001/data")
+            .then((response) => response.json())
+            .then((courses) => {
+                courses.forEach((course) => {
+                    const courseDiv = document.createElement("div");
+                    courseDiv.className = "course";
+                    courseDiv.innerHTML = `
+                        <p>Course name: ${course.name}</p>
+                        <p>Course description: ${course.description}</p>
+                        <p>Course price: ${course.price}</p>
+                    `;
+                    document.body.appendChild(courseDiv);
+                });
             })
-            .then((data) => {
-                console.log(data)
-
-                courses.forEach((courses) => {
-                    let newdiv = document.currentElement('div')
-                    let string = `<p>course name : ${course.name}</p>
-                    <p>course description: ${courses.description}</p>
-                    <p>course price: ${course.price}</p>`
-                    newdiv.innerHTML = string
-                document.body.appendChild(newdiv)
-                });   
-            })
+            .catch((error) => console.error(error));
     </script>
 </body>
 </html>
