@@ -25,15 +25,15 @@ const server = http.createServer((req,res)=>{
     if(req.url == "/home"){
         res.end(homepage);
     }else if(req.url == "/about"){
-        res.end("<h1>About Page</h1>");
+        res.end("About Page");
     }else if(req.url == "/course"){
-        res.end("<h1>Course Page</h1>");
+        res.end("Course Page");
     }else if(req.url == "/preivacy"){
-        res.end("<h1>Privacy Page</h1>");
+        res.end("Privacy Page");
     }else if(req.url == "/team"){
-        res.end("<h1>Team Page</h1>");
+        res.end("Team Page");
     }   
-    res.end("<h1>404 Page Not Found</h1>");
+    res.end("404 Page Not Found");
 })
 server.listen(5001,()=>{
     console.log("Server is listening on port 5001");
