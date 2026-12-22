@@ -33,8 +33,9 @@ const server = http.createServer((req,res)=>{
     }else if(req.url == "/team"){
         res.end("<h1>Team Page</h1>");
     }   
+    res.end("<h1>404 Page Not Found</h1>");
 })
-server.listen(5000,()=>{
-    console.log("Server is listening on port 5000");
+server.listen(5001,()=>{
+    console.log("Server is listening on port 5001");
 })
 
