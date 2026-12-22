@@ -1,8 +1,11 @@
-const coursespage = fs.readfileSync(path.join(__dirname, '../views/courses.html'), 'utf-8');
-const allcourses = fs.readfileSync(path.join(__dirname, '../views/allcourses.html'), 'utf-8');
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
 
-const courses = require('express')
-const server = express.Router();
+const coursespage = fs.readFileSync(path.join(__dirname, '../views/courses.html'), 'utf-8');
+const allcourses = fs.readFileSync(path.join(__dirname, '../views/allcourses.html'), 'utf-8');
+
+const server = express();
 
 server.get('/courses', (req, res) => {
     res.send(coursespage);
@@ -11,6 +14,6 @@ server.get('/courses', (req, res) => {
 server.get('/allcourses', (req, res) => {
     res.send(allcourses);
 }); 
-server.lisiten(3000, () => {
+server.listen(3000, () => {
     console.log('Server is running on port 3000');
-})
+});
