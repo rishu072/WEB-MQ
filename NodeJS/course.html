@@ -105,11 +105,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.92);backdro
   <div class="wrap nav">
     <a href="index.html" class="logo"><i></i>Brightpath</a>
     <nav class="links" id="menu" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="courses.html" class="active">Courses</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#privacy">Privacy Policy</a>
-      <a href="index.html#team">Team</a>
+      <a href="/home">Home</a>
+      <a href="/courses" class="active">Courses</a>
+      <a href="privacypolicy">About</a>
+      <a href="/about">Privacy Policy</a>
+      <a href="/team">Team</a>
     </nav>
     <div class="nav-cta">
       <a href="#" class="login" style="font-weight:600">Log in</a>
@@ -130,8 +130,58 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.92);backdro
 
   <section class="listing">
     <div class="wrap">
-      <p class="count" id="course-count">Loading courses...</p>
-      <div class="grid" id="course-grid"></div>
+      <p class="count">4 courses available</p>
+      <div class="grid">
+
+        <article class="course">
+          <div class="thumb" style="background:#3b5bdb">Py<span class="level">Beginner</span></div>
+          <div class="cbody">
+            <span class="cat">Tech</span>
+            <h3>Python for Beginners</h3>
+            <p class="desc">Learn the basics of programming by building small, useful projects from scratch.</p>
+            <div class="by"><span class="av" style="background:#3b5bdb">AM</span>Aarav Mehta</div>
+            <div class="facts"><span class="rate">★ 4.8</span><span>10 lessons</span><span>6 hours</span></div>
+            <div class="foot"><span class="price">₹499<small>₹999</small></span><button class="btn btn-primary enroll" data-name="Python for Beginners">Enroll now</button></div>
+          </div>
+        </article>
+
+        <article class="course">
+          <div class="thumb" style="background:#f0657f">UX<span class="level">Beginner</span></div>
+          <div class="cbody">
+            <span class="cat">Design</span>
+            <h3>UX Design Fundamentals</h3>
+            <p class="desc">Understand users, sketch ideas and test simple prototypes like a working designer.</p>
+            <div class="by"><span class="av" style="background:#f0657f">IV</span>Isha Verma</div>
+            <div class="facts"><span class="rate">★ 4.9</span><span>12 lessons</span><span>8 hours</span></div>
+            <div class="foot"><span class="price">₹699<small>₹1,299</small></span><button class="btn btn-primary enroll" data-name="UX Design Fundamentals">Enroll now</button></div>
+          </div>
+        </article>
+
+        <article class="course">
+          <div class="thumb" style="background:#e8590c">Mk<span class="level">Intermediate</span></div>
+          <div class="cbody">
+            <span class="cat">Business</span>
+            <h3>Digital Marketing Essentials</h3>
+            <p class="desc">Plan campaigns, write better content and measure what works across search and social.</p>
+            <div class="by"><span class="av" style="background:#e8590c">KD</span>Karan Desai</div>
+            <div class="facts"><span class="rate">★ 4.5</span><span>9 lessons</span><span>5 hours</span></div>
+            <div class="foot"><span class="price">₹599<small>₹1,099</small></span><button class="btn btn-primary enroll" data-name="Digital Marketing Essentials">Enroll now</button></div>
+          </div>
+        </article>
+
+        <article class="course">
+          <div class="thumb" style="background:#7048e8">En<span class="level">All levels</span></div>
+          <div class="cbody">
+            <span class="cat">Languages</span>
+            <h3>Spoken English Confidence</h3>
+            <p class="desc">Practice real conversations for work and daily life, and speak up without hesitation.</p>
+            <div class="by"><span class="av" style="background:#7048e8">PN</span>Priya Nair</div>
+            <div class="facts"><span class="rate">★ 4.8</span><span>14 lessons</span><span>7 hours</span></div>
+            <div class="foot"><span class="price">Free</span><button class="btn btn-primary enroll" data-name="Spoken English Confidence">Enroll now</button></div>
+          </div>
+        </article>
+
+      </div>
     </div>
   </section>
 
@@ -165,51 +215,16 @@ burger.addEventListener('click',()=>{
   burger.setAttribute('aria-expanded',open);
 });
 
-/* render courses from data.json */
-const courseGrid=document.getElementById('course-grid');
-const courseCount=document.getElementById('course-count');
-const colors=['#3b5bdb','#f0657f','#e8590c','#7048e8','#2fbf9b'];
-
-fetch('/data')
-  .then(response=>{
-    if(!response.ok) throw new Error('Could not load courses');
-    return response.json();
-  })
-  .then(courses=>{
-    courseCount.textContent=courses.length+' courses available';
-    courseGrid.innerHTML=courses.map((course,index)=>{
-      const initials=course.instructor.split(' ').map(name=>name[0]).join('').slice(0,2);
-      const shortName=course.name.split(' ').slice(0,2).join('');
-      const price=course.price===0?'Free':'₹'+course.price;
-      return `
-        <article class="course">
-          <div class="thumb" style="background:${colors[index%colors.length]}">${shortName.slice(0,2)}<span class="level">${course.level}</span></div>
-          <div class="cbody">
-            <span class="cat">${course.category}</span>
-            <h3>${course.name}</h3>
-            <p class="desc">${course.description}</p>
-            <div class="by"><span class="av" style="background:${colors[index%colors.length]}">${initials}</span>${course.instructor}</div>
-            <div class="facts"><span>Course</span><span>${course.duration}</span></div>
-            <div class="foot"><span class="price">${price}</span><button class="btn btn-primary enroll" data-name="${course.name}">Enroll now</button></div>
-          </div>
-        </article>`;
-    }).join('');
-  })
-  .catch(()=>{
-    courseCount.textContent='Courses unavailable';
-  });
-
 /* enroll buttons */
 const toast=document.getElementById('toast');let tt;
-courseGrid.addEventListener('click',event=>{
-  const b=event.target.closest('.enroll');
-  if(!b||b.classList.contains('done'))return;
+document.querySelectorAll('.enroll').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('done'))return;
   b.classList.remove('btn-primary');b.classList.add('done');
   b.textContent='Enrolled ✓';
   toast.textContent='You enrolled in '+b.dataset.name+'. Happy learning!';
   toast.classList.add('show');
   clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3000);
-});
+}));
 </script>
 </body>
 </html>
