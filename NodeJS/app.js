@@ -40,6 +40,10 @@ const server = http.createServer((req,res)=>{
         res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(coursepage);
     }
+    else if(req.url == "/courses"){
+        res.writeHead(301, {"Location": "/course"});
+        res.end();
+    }
     else if(req.url == "/privacy" || req.url == "/preivacy"){
         res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(privacypage);
