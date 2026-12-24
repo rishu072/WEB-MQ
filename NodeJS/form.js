@@ -13,13 +13,19 @@ server.get('/register',(req,res)=>{
 server.post('/register',(req, res)=>{
     console.log(req.body)
     let userarr=JSON.parse(data)
-    userarr.push({id:userarr.length+1,
+    
+    let user = userarr.find(user=>user.email == req.body.useremail)
+    if(user != undefined){
+        res.send('User already exists')
+        return
+    }else{
+     userarr.push({id:userarr.length+1,
         name:req.body.username,
         email:req.body.useremail,
         password:req.body.password
     })
     fs.writeFileSync('user.json',JSON.stringify(userarr),'utf-8')
-    res.send('Server received the data successfully')
+    res.send('Server received the data successfully')   
+    }
 })
-
 server.listen(5100)
