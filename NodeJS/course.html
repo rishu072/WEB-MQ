@@ -1,653 +1,230 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        div{
-            height: 300px;
-            width: 300px;
-            border: 2px solid black;
-            /* margin: 20px; */
-            margin: 20px;
-            display: inline-block;
-        }
-    </style>
-    <h1>THIS COURSES PAGE</h1>
-</head>
-<body>
-    
-</body>
-<script>
-     let response_url = fetch("http://localhost:5000/getallcourses")
-     response_url.then((response) => {
-              console.log(response)
-              return(response.json());
-     }).then((data) => {
-        console.log(data)
-        data.forEach((course) => {
-            
-            let newdiv = document.createElement('div')
-            let string = `<p>course Name: ${course.name}</p>
-            <p>course Description: ${course.description}</p>
-            <p>course Price: ${course.price}</p>`
-            newdiv.innerHTML = string
-            document.body.appendChild(newdiv)
-            
-        });
-     })
-
-</script>
-
-</html> -->
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Courses – Brightpath</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --ink: #14213d;
-            --ink-soft: #4a5673;
-            --bg: #f7f9fc;
-            --card: #ffffff;
-            --brand: #3b5bdb;
-            --brand-dark: #2c46b3;
-            --sun: #ffc83d;
-            --mint: #2fbf9b;
-            --rose: #f0657f;
-            --line: #e3e8f1;
-            --radius: 16px;
-            font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--ink);
-            line-height: 1.6;
-            font-size: 16px
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none
-        }
-
-        button {
-            font: inherit
-        }
-
-        :focus-visible {
-            outline: 3px solid var(--sun);
-            outline-offset: 2px
-        }
-
-        .wrap {
-            width: min(1160px, 92%);
-            margin-inline: auto
-        }
-
-        h1,
-        h2,
-        h3 {
-            line-height: 1.15;
-            letter-spacing: -.02em
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 22px;
-            border-radius: 999px;
-            font-weight: 700;
-            border: 2px solid transparent;
-            cursor: pointer;
-            transition: background .2s, transform .2s
-        }
-
-        .btn-primary {
-            background: var(--brand);
-            color: #fff
-        }
-
-        .btn-primary:hover {
-            background: var(--brand-dark);
-            transform: translateY(-1px)
-        }
-
-        .btn-ghost {
-            border-color: var(--ink);
-            color: var(--ink);
-            background: transparent
-        }
-
-        .btn-ghost:hover {
-            background: var(--ink);
-            color: #fff
-        }
-
-        /* header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: rgba(247, 249, 252, .92);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--line)
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 70px;
-            gap: 20px
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 1.3rem
-        }
-
-        .logo i {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: var(--brand);
-            position: relative;
-            display: block
-        }
-
-        .logo i::after {
-            content: "";
-            position: absolute;
-            inset: 8px 8px 8px 10px;
-            background: var(--sun);
-            clip-path: polygon(0 0, 100% 50%, 0 100%)
-        }
-
-        .links {
-            display: flex;
-            gap: 26px;
-            font-weight: 600;
-            color: var(--ink-soft)
-        }
-
-        .links a {
-            padding: 6px 0;
-            border-bottom: 2px solid transparent;
-            transition: color .2s, border-color .2s
-        }
-
-        .links a:hover,
-        .links a.active {
-            color: var(--brand);
-            border-color: var(--brand)
-        }
-
-        .nav-cta {
-            display: flex;
-            gap: 14px;
-            align-items: center
-        }
-
-        .nav-cta .btn {
-            padding: 9px 20px
-        }
-
-        .burger {
-            display: none;
-            background: none;
-            border: 0;
-            width: 42px;
-            height: 42px;
-            cursor: pointer
-        }
-
-        .burger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--ink);
-            margin: 5px auto;
-            transition: .25s
-        }
-
-        /* page title */
-        .page-head {
-            padding: 60px 0 30px;
-            background: radial-gradient(circle at 90% 0, #e4ebff 0, transparent 50%), var(--bg)
-        }
-
-        .crumbs {
-            font-size: .9rem;
-            color: var(--ink-soft);
-            margin-bottom: 14px
-        }
-
-        .crumbs a:hover {
-            color: var(--brand)
-        }
-
-        .page-head h1 {
-            font-size: clamp(2rem, 4.5vw, 3rem);
-            font-weight: 800
-        }
-
-        .page-head p {
-            color: var(--ink-soft);
-            max-width: 56ch;
-            margin-top: 10px
-        }
-
-        /* course cards */
-        .listing {
-            padding: 30px 0 90px
-        }
-
-        .count {
-            color: var(--ink-soft);
-            font-weight: 600;
-            margin-bottom: 22px
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 26px
-        }
-
-        .course {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: box-shadow .2s, transform .2s
-        }
-
-        .course:hover {
-            box-shadow: 0 16px 34px rgba(20, 33, 61, .12);
-            transform: translateY(-4px)
-        }
-
-        .thumb {
-            height: 160px;
-            display: grid;
-            place-items: center;
-            font-size: 3rem;
-            font-weight: 800;
-            color: rgba(255, 255, 255, .95);
-            position: relative
-        }
-
-        .level {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            background: #fff;
-            color: var(--ink);
-            font-size: .78rem;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 999px
-        }
-
-        .cbody {
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            flex: 1
-        }
-
-        .cat {
-            font-size: .82rem;
-            font-weight: 700;
-            color: var(--brand)
-        }
-
-        .course h3 {
-            font-size: 1.2rem
-        }
-
-        .desc {
-            color: var(--ink-soft);
-            font-size: .95rem
-        }
-
-        .by {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: .9rem;
-            font-weight: 600
-        }
-
-        .av {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            color: #fff;
-            font-size: .75rem;
-            font-weight: 800
-        }
-
-        .facts {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            color: var(--ink-soft);
-            font-size: .88rem;
-            padding: 12px 0;
-            border-block: 1px solid var(--line)
-        }
-
-        .rate {
-            color: #c98a00;
-            font-weight: 700
-        }
-
-        .foot {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-            padding-top: 6px
-        }
-
-        .price {
-            font-size: 1.35rem;
-            font-weight: 800
-        }
-
-        .price small {
-            font-size: .8rem;
-            color: var(--ink-soft);
-            font-weight: 500;
-            text-decoration: line-through;
-            margin-left: 6px
-        }
-
-        .btn.done {
-            background: var(--mint);
-            color: #fff
-        }
-
-        /* toast */
-        #toast {
-            position: fixed;
-            left: 50%;
-            bottom: 28px;
-            transform: translate(-50%, 120px);
-            background: var(--ink);
-            color: #fff;
-            padding: 13px 22px;
-            border-radius: 999px;
-            font-weight: 600;
-            transition: transform .3s;
-            z-index: 100;
-            max-width: 90%
-        }
-
-        #toast.show {
-            transform: translate(-50%, 0)
-        }
-
-        /* help strip */
-        .help {
-            background: #fff;
-            border-block: 1px solid var(--line);
-            padding: 40px 0
-        }
-
-        .help .wrap {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap
-        }
-
-        .help p {
-            color: var(--ink-soft)
-        }
-
-        /* footer */
-        .site {
-            background: #0e1830;
-            color: #aeb9d4;
-            padding: 60px 0 30px
-        }
-
-        .f-top {
-            display: grid;
-            grid-template-columns: 1.5fr repeat(3, 1fr);
-            gap: 36px
-        }
-
-        .site h4 {
-            color: #fff;
-            margin-bottom: 12px
-        }
-
-        .site li {
-            list-style: none;
-            margin: 8px 0
-        }
-
-        .site a:hover {
-            color: #fff
-        }
-
-        .copy {
-            margin-top: 44px;
-            padding-top: 22px;
-            border-top: 1px solid #243155;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: .9rem
-        }
-
-        @media(max-width:900px) {
-            .f-top {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .burger {
-                display: block
-            }
-
-            .links,
-            .nav-cta .login {
-                display: none
-            }
-
-            .links.open {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background: #fff;
-                padding: 20px 4%;
-                border-bottom: 1px solid var(--line);
-                gap: 16px
-            }
-
-            .burger[aria-expanded="true"] span:nth-child(1) {
-                transform: translateY(7px) rotate(45deg)
-            }
-
-            .burger[aria-expanded="true"] span:nth-child(2) {
-                opacity: 0
-            }
-
-            .burger[aria-expanded="true"] span:nth-child(3) {
-                transform: translateY(-7px) rotate(-45deg)
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            * {
-                transition: none !important;
-                scroll-behavior: auto !important
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses – Brightpath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d; --ink-soft:#4a5673; --bg:#f7f9fc; --card:#ffffff;
+  --brand:#3b5bdb; --brand-dark:#2c46b3; --sun:#ffc83d; --mint:#2fbf9b; --rose:#f0657f;
+  --line:#e3e8f1; --radius:16px;
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;border:2px solid transparent;cursor:pointer;transition:background .2s,transform .2s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--brand);position:relative;display:block}
+.logo i::after{content:"";position:absolute;inset:8px 8px 8px 10px;background:var(--sun);clip-path:polygon(0 0,100% 50%,0 100%)}
+.links{display:flex;gap:26px;font-weight:600;color:var(--ink-soft)}
+.links a{padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover,.links a.active{color:var(--brand);border-color:var(--brand)}
+.nav-cta{display:flex;gap:14px;align-items:center}
+.nav-cta .btn{padding:9px 20px}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px auto;transition:.25s}
+
+/* page title */
+.page-head{padding:60px 0 30px;background:radial-gradient(circle at 90% 0,#e4ebff 0,transparent 50%),var(--bg)}
+.crumbs{font-size:.9rem;color:var(--ink-soft);margin-bottom:14px}
+.crumbs a:hover{color:var(--brand)}
+.page-head h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+.page-head p{color:var(--ink-soft);max-width:56ch;margin-top:10px}
+
+/* course cards */
+.listing{padding:30px 0 90px}
+.count{color:var(--ink-soft);font-weight:600;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.course:hover{box-shadow:0 16px 34px rgba(20,33,61,.12);transform:translateY(-4px)}
+.thumb{height:160px;display:grid;place-items:center;font-size:3rem;font-weight:800;color:rgba(255,255,255,.95);position:relative}
+.level{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px}
+.cbody{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cat{font-size:.82rem;font-weight:700;color:var(--brand)}
+.course h3{font-size:1.2rem}
+.desc{color:var(--ink-soft);font-size:.95rem}
+.by{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:600}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.75rem;font-weight:800}
+.facts{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink-soft);font-size:.88rem;padding:12px 0;border-block:1px solid var(--line)}
+.rate{color:#c98a00;font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.price{font-size:1.35rem;font-weight:800}
+.price small{font-size:.8rem;color:var(--ink-soft);font-weight:500;text-decoration:line-through;margin-left:6px}
+.btn.done{background:var(--mint);color:#fff}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:100;max-width:90%}
+#toast.show{transform:translate(-50%,0)}
+
+/* help strip */
+.help{background:#fff;border-block:1px solid var(--line);padding:40px 0}
+.help .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.help p{color:var(--ink-soft)}
+
+/* footer */
+.site{background:#0e1830;color:#aeb9d4;padding:60px 0 30px}
+.f-top{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:36px}
+.site h4{color:#fff;margin-bottom:12px}
+.site li{list-style:none;margin:8px 0}
+.site a:hover{color:#fff}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #243155;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem}
+
+@media(max-width:900px){
+  .f-top{grid-template-columns:1fr 1fr}
+  .burger{display:block}
+  .links,.nav-cta .login{display:none}
+  .links.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:#fff;padding:20px 4%;border-bottom:1px solid var(--line);gap:16px}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
 
-    <header>
-        <div class="wrap nav">
-            <a href="index.html" class="logo"><i></i>Brightpath</a>
-            <nav class="links" id="menu" aria-label="Main">
-                <a href="/home">Home</a>
-                <a href="/courses" class="active">Courses</a>
-                <a href="/about">About</a>
-                <a href="/privacypolicy">Privacy Policy</a>
-                <a href="/team">Team</a>
-            </nav>
-            <div class="nav-cta">
-                <a href="#" class="login" style="font-weight:600">Log in</a>
-                <a href="index.html#join" class="btn btn-primary">Sign up free</a>
-                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"
-                    aria-controls="menu"><span></span><span></span><span></span></button>
-            </div>
-        </div>
-    </header>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><i></i>Brightpath</a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="/home">Home</a>
+      <a href="/course" class="active">Courses</a>
+      <a href="privacypolicy">About</a>
+      <a href="/about">Privacy Policy</a>
+      <a href="/team">Team</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="login" style="font-weight:600">Log in</a>
+      <a href="index.html#join" class="btn btn-primary">Sign up free</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
 
-    <main>
-        <section class="page-head">
-            <div class="wrap">
-                <p class="crumbs"><a href="index.html">Home</a> / Courses</p>
-                <h1>All courses</h1>
-                <p>Pick a course and start learning today. Every course includes short video lessons, hands-on projects
-                    and a certificate.</p>
-            </div>
-        </section>
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Courses</p>
+      <h1>All courses</h1>
+      <p>Pick a course and start learning today. Every course includes short video lessons, hands-on projects and a certificate.</p>
+    </div>
+  </section>
 
-        <section class="listing">
-            <div class="wrap">
-                <p class="count">4 courses available</p>
-                <div class="grid">
+  <section class="listing">
+    <div class="wrap">
+      <p class="count">4 courses available</p>
+      <div class="grid">
 
-                   
+        <article class="course">
+          <div class="thumb" style="background:#3b5bdb">Py<span class="level">Beginner</span></div>
+          <div class="cbody">
+            <span class="cat">Tech</span>
+            <h3>Python for Beginners</h3>
+            <p class="desc">Learn the basics of programming by building small, useful projects from scratch.</p>
+            <div class="by"><span class="av" style="background:#3b5bdb">AM</span>Aarav Mehta</div>
+            <div class="facts"><span class="rate">★ 4.8</span><span>10 lessons</span><span>6 hours</span></div>
+            <div class="foot"><span class="price">₹499<small>₹999</small></span><button class="btn btn-primary enroll" data-name="Python for Beginners">Enroll now</button></div>
+          </div>
+        </article>
 
-                    
+        <article class="course">
+          <div class="thumb" style="background:#f0657f">UX<span class="level">Beginner</span></div>
+          <div class="cbody">
+            <span class="cat">Design</span>
+            <h3>UX Design Fundamentals</h3>
+            <p class="desc">Understand users, sketch ideas and test simple prototypes like a working designer.</p>
+            <div class="by"><span class="av" style="background:#f0657f">IV</span>Isha Verma</div>
+            <div class="facts"><span class="rate">★ 4.9</span><span>12 lessons</span><span>8 hours</span></div>
+            <div class="foot"><span class="price">₹699<small>₹1,299</small></span><button class="btn btn-primary enroll" data-name="UX Design Fundamentals">Enroll now</button></div>
+          </div>
+        </article>
 
-                    
+        <article class="course">
+          <div class="thumb" style="background:#e8590c">Mk<span class="level">Intermediate</span></div>
+          <div class="cbody">
+            <span class="cat">Business</span>
+            <h3>Digital Marketing Essentials</h3>
+            <p class="desc">Plan campaigns, write better content and measure what works across search and social.</p>
+            <div class="by"><span class="av" style="background:#e8590c">KD</span>Karan Desai</div>
+            <div class="facts"><span class="rate">★ 4.5</span><span>9 lessons</span><span>5 hours</span></div>
+            <div class="foot"><span class="price">₹599<small>₹1,099</small></span><button class="btn btn-primary enroll" data-name="Digital Marketing Essentials">Enroll now</button></div>
+          </div>
+        </article>
 
-                    
-                </div>
-            </div>
-        </section>
+        <article class="course">
+          <div class="thumb" style="background:#7048e8">En<span class="level">All levels</span></div>
+          <div class="cbody">
+            <span class="cat">Languages</span>
+            <h3>Spoken English Confidence</h3>
+            <p class="desc">Practice real conversations for work and daily life, and speak up without hesitation.</p>
+            <div class="by"><span class="av" style="background:#7048e8">PN</span>Priya Nair</div>
+            <div class="facts"><span class="rate">★ 4.8</span><span>14 lessons</span><span>7 hours</span></div>
+            <div class="foot"><span class="price">Free</span><button class="btn btn-primary enroll" data-name="Spoken English Confidence">Enroll now</button></div>
+          </div>
+        </article>
 
-        <section class="help">
-            <div class="wrap">
-                <div>
-                    <h2 style="font-size:1.4rem">Not sure where to start?</h2>
-                    <p>Tell us your goal and we will suggest a course.</p>
-                </div>
-                <a href="index.html#join" class="btn btn-ghost">Get a recommendation</a>
-            </div>
-        </section>
-    </main>
+      </div>
+    </div>
+  </section>
 
-    <footer class="site">
-        <div class="wrap">
-            <div class="f-top">
-                <div><a href="index.html" class="logo" style="color:#fff"><i></i>Brightpath</a>
-                    <p style="margin-top:14px;max-width:34ch">Practical online learning for people who want to grow, one
-                        lesson at a time.</p>
-                </div>
-                <div>
-                    <h4>Learn</h4>
-                    <ul>
-                        <li><a href="courses.html">Courses</a></li>
-                        <li><a href="courses.html">Tech</a></li>
-                        <li><a href="courses.html">Design</a></li>
-                        <li><a href="courses.html">Business</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="index.html#about">About</a></li>
-                        <li><a href="index.html#team">Team</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Blog</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Support</h4>
-                    <ul>
-                        <li><a href="#">Help centre</a></li>
-                        <li><a href="#">Contact</a></li>
-                        <li><a href="index.html#privacy">Privacy Policy</a></li>
-                        <li><a href="#">Terms</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copy"><span>© 2026 Brightpath Learning Pvt. Ltd.</span><span>Made for curious people
-                    everywhere</span></div>
-        </div>
-    </footer>
+  <section class="help">
+    <div class="wrap">
+      <div><h2 style="font-size:1.4rem">Not sure where to start?</h2><p>Tell us your goal and we will suggest a course.</p></div>
+      <a href="index.html#join" class="btn btn-ghost">Get a recommendation</a>
+    </div>
+  </section>
+</main>
 
-    <div id="toast" role="status"></div>
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><a href="index.html" class="logo" style="color:#fff"><i></i>Brightpath</a><p style="margin-top:14px;max-width:34ch">Practical online learning for people who want to grow, one lesson at a time.</p></div>
+      <div><h4>Learn</h4><ul><li><a href="courses.html">Courses</a></li><li><a href="courses.html">Tech</a></li><li><a href="courses.html">Design</a></li><li><a href="courses.html">Business</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#team">Team</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Help centre</a></li><li><a href="#">Contact</a></li><li><a href="index.html#privacy">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Brightpath Learning Pvt. Ltd.</span><span>Made for curious people everywhere</span></div>
+  </div>
+</footer>
 
-    <script>
-       let parentgrid = document.querySelector('.grid')
-       fetch("http://localhost:5000/getallcourses").then((response)=>{
-        return response.json()
-    }).then((data)=>{
-        console.log(data)
-        data.forEach((course) => {
-            let newarticle = document.createElement('article');
-            newarticle.classList.add('course')
-            let string = `<div class="thumb" style="background:#3b5bdb">Py<span class="level">${course.level}</span></div>
-                        <div class="cbody">
-                            <span class="cat">${course.category}</span>
-                            <h3>${course.name}</h3>
-                            <p class="desc">${course.description}</p>
-                            <div class="by"><span class="av" style="background:#3b5bdb">AM</span>${course.instructor}</div>
-                            <div class="facts"><span class="rate">★ 4.8</span><span>10 lessons</span><span>${course.duration}</span></div>
-                            <div class="foot"><span class="price">${course.price}<small>$999</small></span><button
-                                    class="btn btn-primary enroll" data-name="Python for Beginners">Enroll now</button>
-                            </div>
-                        </div>` 
-                        newarticle.innerHTML = string
-                        parentgrid.appendChild(newarticle)
-                });
-       })
-    </script>
+<div id="toast" role="status"></div>
+
+<script>
+/* mobile menu */
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{
+  const open=menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open);
+});
+
+/* enroll buttons */
+const toast=document.getElementById('toast');let tt;
+document.querySelectorAll('.enroll').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('done'))return;
+  b.classList.remove('btn-primary');b.classList.add('done');
+  b.textContent='Enrolled ✓';
+  toast.textContent='You enrolled in '+b.dataset.name+'. Happy learning!';
+  toast.classList.add('show');
+  clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3000);
+}));
+</script>
 </body>
-
 </html>
