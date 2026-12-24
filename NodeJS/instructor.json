@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Aarav Mehta",
+    "post": "Founder & CEO",
+    "description": "Former teacher who built the first Brightpath course in her spare time."
+  },
+  {
+    "id": 2,
+    "name": "Isha Verma",
+    "post": "Head of Design",
+    "description": "Makes lessons clear, calm and easy to follow on any screen."
+  },
+  {
+    "id": 3,
+    "name": "Priya Naiyar",
+    "post": "Lead Engineer",
+    "description": "Builds the platform that serves thousands of learners every day."
+  },
+  {
+    "id": 4,
+    "name": "Rohan Shah",
+    "post": "Head of Learning",
+    "description": "Works with instructors to turn real experience into practical courses."
+  },
+  {
+    "id": 5,
+    "name": "Karan Desai",
+    "post": "Head of Marketing",
+    "description": "Helps new learners find Brightpath and get started with their first course."
+  }
+]
