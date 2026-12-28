@@ -17,7 +17,8 @@ server.post('/login',(req,res)=>{
     let currentuser=JSON.parse(users).find(usr=>usr.email == req.body.useremail)
     if(currentuser != undefined){
         if(currentuser.password == req.body.userpassword){
-            
+            res.cookie('useremail',currentuser.email,{maxAge:3000})
+            res.send('Enter your right password')
         }
     }
 })
