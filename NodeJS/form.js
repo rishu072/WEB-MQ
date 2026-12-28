@@ -13,19 +13,13 @@ server.get('/register',(req,res)=>{
     res.send(form)
 })
 
-server.get('/login',(req,res)=>{
-    res.send(loginpage)
-})
 server.post('/login',(req,res)=>{
-    const userarr=JSON.parse(fs.readFileSync(__dirname+'/user.json','utf-8'))
-    const user=userarr.find(user=>user.email===req.body.email && user.password===req.body.password)
-
-    if(!user){
-        return res.status(401).send('Invalid email or password')
+    let currentuser=JSON.parse(users).find(usr=>usr.email == req.body.useremail)
+    if(currentuser != undefined){
+        if(currentuser.password == req.body.userpassword){
+            
+        }
     }
-
-    res.cookie('userId',user.id,{httpOnly:true,sameSite:'lax'})
-    res.send('Login successful')
 })
 
 server.post('/register',(req, res)=>{
