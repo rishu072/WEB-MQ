@@ -1,18 +1,36 @@
 const express=require('express')
+const cookieParser=require('cookie-parser')
 const server=express();
 const fs=require('fs');
 
-const form=fs.readFileSync('./register.html','utf-8')
-const data=fs.readFileSync('./user.json','utf-8')
+const form=fs.readFileSync(__dirname+'/register.html','utf-8')
+const loginpage=fs.readFileSync(__dirname+'/login.html','utf-8')
 
+server.use(cookieParser())
 server.use(express.json({limit:'100kb'}))
 server.use(express.urlencoded({extended:true,limit:'100kb'}))
 server.get('/register',(req,res)=>{
     res.send(form)
 })
+
+server.get('/login',(req,res)=>{
+    res.send(loginpage)
+})
+server.post('/login',(req,res)=>{
+    const userarr=JSON.parse(fs.readFileSync(__dirname+'/user.json','utf-8'))
+    const user=userarr.find(user=>user.email===req.body.email && user.password===req.body.password)
+
+    if(!user){
+        return res.status(401).send('Invalid email or password')
+    }
+
+    res.cookie('userId',user.id,{httpOnly:true,sameSite:'lax'})
+    res.send('Login successful')
+})
+
 server.post('/register',(req, res)=>{
     console.log(req.body)
-    let userarr=JSON.parse(data)
+    let userarr=JSON.parse(fs.readFileSync(__dirname+'/user.json','utf-8'))
     
     let user = userarr.find(user=>user.email == req.body.useremail)
     if(user != undefined){
@@ -24,7 +42,7 @@ server.post('/register',(req, res)=>{
         email:req.body.useremail,
         password:req.body.password
     })
-    fs.writeFileSync('user.json',JSON.stringify(userarr),'utf-8')
+    fs.writeFileSync(__dirname+'/user.json',JSON.stringify(userarr),'utf-8')
     res.send('Server received the data successfully')   
     }
 })
