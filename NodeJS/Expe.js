@@ -13,7 +13,6 @@ server.get('/courses', (req, res) => {
 server.get('/allcourses', (req, res) => {
     res.type('html').send(coursesPage);
 });
-server.get
 
 server.listen(3000, () => {
     console.log('Server is running on port 3000');

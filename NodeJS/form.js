@@ -4,16 +4,16 @@ const loginpage= fs.readFileSync('login.html','utf-8')
 const homepage = fs.readFileSync('home.html','utf-8')
 const coursespage = fs.readFileSync('course.html','utf-8')
 const profilepage = fs.readFileSync('profile.html','utf-8')
-// const allcourses = fs.readFileSync('courses.json','utf-8')
-// const members = fs.readFileSync('instructors.json','utf-8')
+const allcourses = fs.readFileSync('data.json','utf-8')
+const members = fs.readFileSync('instructor.json','utf-8')
 const registerpage = fs.readFileSync('register.html','utf-8')
 // let usersarray = JSON.parse(fs.readFileSync('users.json','utf-8'))
 const cookieparser = require('cookie-parser')
 const bcrypt=require('bcrypt')
 const jwt=require('jsonwebtoken')
 const chabi="mynameissuresh"
-// const register = require("./controllers/resgister.js")
-// const login = require("./controllers/login.js")
+const register = require("./controllers/register.js")
+const login = require("./controllers/login.js")
 const express = require('express')
 let orders=fs.readFileSync('enrollment.json','utf-8')
 
@@ -54,7 +54,7 @@ server.get('/home',(req,res)=>{
 })
 
 server.get('/courses',(req,res)=>{
-    res.send(fs.readFileSync('courses.html','utf-8'))
+    res.send(fs.readFileSync('course.html','utf-8'))
 })
 server.get('/enrolluser',(req,res)=>{
     res.send("me aa gaya ")
@@ -64,6 +64,7 @@ server.post('/enrolluser',(req, res)=>{
     let enrollarr=JSON.parse(orders)
     let usersarray = JSON.parse(fs.readFileSync('users.json','utf-8'))
     let currentuser = usersarray.find(usr => usr.email == req.cookies.useremail)
+    if(!currentuser) return res.redirect('/login')
     let newenroll={
         enrollmentid: enrollarr.length+1,
         userid: currentuser.id,
@@ -74,16 +75,17 @@ server.post('/enrolluser',(req, res)=>{
     res.send("enrolled successfully")
 })
 server.get('/getallcourses',(req,res)=>{
-    res.send(allcourses)
+    res.type('json').send(allcourses)
 })
 
 server.get('/getallmembers',(req,res)=>{
-    res.send(members)
+    res.type('json').send(members)
 })
 
 server.get('/profile',(req,res)=>{
     let usersarray = JSON.parse(fs.readFileSync('users.json','utf-8'))
     let currentuser = usersarray.find(usr => usr.email == req.cookies.useremail)
+    if(!currentuser) return res.redirect('/login')
     res.send(profilepage.replace("{{username}}",currentuser.name).replace("{{useremail}}",currentuser.email))
 })
 

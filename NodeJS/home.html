@@ -321,7 +321,13 @@ details p{margin-top:10px;color:var(--ink-soft)}
 </footer>
 
 <script>
-  <fatch()
+fetch('/getallcourses')
+  .then((res) => res.json())
+  .then((courses) => {
+    document.getElementById('grid').innerHTML = courses
+      .map((c) => `<article class="course"><div class="cbody"><h3>${c.name}</h3><p class="desc">${c.description}</p><span class="price">₹${c.price}</span></div></article>`)
+      .join('')
+  })
 </script>
 </body>
 </html>
