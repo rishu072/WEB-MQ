@@ -75,9 +75,6 @@ server.get('/login',(req,res)=>{
 res.send(loginpage)
 })
 
-
-
-
 server.get('/home',(req,res)=>{
     res.send(homepage)
 })
