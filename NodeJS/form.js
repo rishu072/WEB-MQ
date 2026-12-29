@@ -53,8 +53,10 @@ usersarray.push({
 })
 server.post('/login',(req,res)=>{
     let currentuser=usersarray.find(usr=>usr.email ==req.body.useremail)
+        console.log(comparision)
     if(currentuser!=undefined){
-        if(currentuser.password==req.body.userpassword){
+        let comparision = bcrypt.compareSync(req.body.userpassword,currentuser.password)
+        if(comparision == true){
             let dibba=jwt.sign({useremail:currentuser.email},chabi,{expiresIn:'1d'})
             res.cookie('jwttoken', dibba, {maxAge:30000, httpOnly:true})
             // res.cookie('useremail',currentuser.email,{maxAge:30000,sameSite:'strict'})
