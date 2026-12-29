@@ -3,6 +3,7 @@ const fs = require('fs')
 const loginpage= fs.readFileSync('login.html','utf-8')
 const homepage = fs.readFileSync('home.html','utf-8')
 const coursespage = fs.readFileSync('course.html','utf-8')
+const profilepage = fs.readFileSync('profile.html','utf-8')
 // const allcourses = fs.readFileSync('courses.json','utf-8')
 // const members = fs.readFileSync('instructors.json','utf-8')
 const registerpage = fs.readFileSync('register.html','utf-8')
@@ -15,6 +16,7 @@ const chabi="mynameissuresh"
 // const login = require("./controllers/login.js")
 const express = require('express')
 let orders=fs.readFileSync('enrollment.json','utf-8')
+
 const server = express();
 
 server.use(express.json({ limit: '100kb' }));
@@ -77,6 +79,12 @@ server.get('/getallcourses',(req,res)=>{
 
 server.get('/getallmembers',(req,res)=>{
     res.send(members)
+})
+
+server.get('/profile',(req,res)=>{
+    let usersarray = JSON.parse(fs.readFileSync('users.json','utf-8'))
+    let currentuser = usersarray.find(usr => usr.email == req.cookies.useremail)
+    res.send(profilepage.replace("{{username}}",currentuser.name).replace("{{useremail}}",currentuser.email))
 })
 
 server.listen(5000,()=>{

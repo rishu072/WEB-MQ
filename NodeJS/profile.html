@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile - Brightpath</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background: #f7f9fc;
+      color: #14213d;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      width: min(520px, 100%);
+      margin: 0 auto;
+    }
+    a { color: #3b5bdb; text-decoration: none; }
+    .back { display: inline-block; margin-bottom: 18px; }
+    .profile {
+      padding: 28px;
+      border: 1px solid #e3e8f1;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      background: #3b5bdb;
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .role { margin: 0 0 24px; color: #66718b; }
+    .detail { padding: 14px 0; border-top: 1px solid #e3e8f1; }
+    .detail strong { display: block; margin-bottom: 4px; }
+    .detail span { color: #66718b; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/home">&larr; Back to home</a>
+    <section class="profile" aria-labelledby="profile-name">
+      <div class="avatar" aria-hidden="true">YN</div>
+      <h1 id="profile-name">Your Name</h1>
+      <p class="role">Brightpath learner</p>
+
+      <div class="detail">
+        <strong>Email</strong>
+        <span>you@example.com</span>
+      </div>
+      <div class="detail">
+        <strong>About</strong>
+        <span>Welcome to your profile.</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

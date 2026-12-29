@@ -22,6 +22,7 @@ const aboutpage = fs.readFileSync(path.join(__dirname, "about.html"), "utf-8");
 const coursepage = fs.readFileSync(path.join(__dirname, "course.html"), "utf-8");
 const privacypage = fs.readFileSync(path.join(__dirname, "preivacy.html"), "utf-8");
 const teampage = fs.readFileSync(path.join(__dirname, "team.html"), "utf-8");
+const profilepage = fs.readFileSync(path.join(__dirname, "profile.html"), "utf-8");
 const data = fs.readFileSync(path.join(__dirname, "data.json"), "utf-8");
 
 
@@ -51,6 +52,10 @@ const server = http.createServer((req,res)=>{
     else if(req.url == "/team"){
         res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(teampage);
+    }
+    else if(req.url == "/profile"){
+        res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
+        res.end(profilepage);
     }
     else if (req.url == "/data"){
         res.writeHead(200,{"Content-Type":"application/json; charset=utf-8"});
