@@ -177,7 +177,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.92);backdro
             <p class="desc">Practice real conversations for work and daily life, and speak up without hesitation.</p>
             <div class="by"><span class="av" style="background:#7048e8">PN</span>Priya Nair</div>
             <div class="facts"><span class="rate">★ 4.8</span><span>14 lessons</span><span>7 hours</span></div>
-            <div class="foot"><span class="price">Free</span><button class="btn btn-primary enroll" data-name="Spoken English Confidence">Enroll now</button></div>
+            <div class="foot"><span class="price">Free</span>
+              <form action="/enrolluser" method="post">
+                input type="hidden" name="courseName" value="Spoken English Confidence">
+              <button class="btn btn-primary enroll" data-name="Spoken English Confidence">Enroll now</button></div>
+              </form>
           </div>
         </article>
 

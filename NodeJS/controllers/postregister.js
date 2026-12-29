@@ -1,20 +1,27 @@
-{
-   console.log(req.body) 
-    let user = usersarray.find(usr=>usr.email == req.body.useremail)
-    if(user != undefined){
-        res.send("you are already registered")
-    }else{
-let hash = bcrypt.hashSync(req.body.userpassword,6)
-usersarray.push({
-        id: usersarray.length +1,
-        name: req.body.username,
-        email: req.body.useremail,
-        password: hash
-        // password: req.body.userpassword
-    })
-    fs.writeFileSync('users.json',JSON.stringify(usersarray),'utf-8')
+const bcrypt = require("bcrypt");
+const { findByEmail, createUser } = require("../models/users");
 
-    res.send("hogyay")
+async function register(req, res) {
+    const name = String(req.body.username || req.body.name || "").trim();
+    const email = String(req.body.useremail || req.body.email || "").trim().toLowerCase();
+    const password = String(req.body.userpassword || req.body.password || "");
+
+    if (!name || !email || !password) {
+        return res.status(400).send("Name, email, and password are required");
     }
-    
+
+    if (password.length < 8) {
+        return res.status(400).send("Password must be at least 8 characters");
+    }
+
+    if (findByEmail(email)) {
+        return res.status(409).send("You are already registered");
+    }
+
+    const hash = await bcrypt.hash(password, 10);
+    createUser({ name, email, password: hash });
+
+    return res.redirect("/login");
 }
+
+module.exports = { register };

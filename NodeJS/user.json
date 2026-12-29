@@ -1,1 +1,14 @@
-[{"id":1,"name":"RISHU072","email":"rishurajan102030@gmail.com","password":"rishu"},{"id":2,"name":"rishu","email":"rishu@gmail.com","password":"rfsevdfvgf"}]
+[
+  {
+    "id": 1,
+    "name": "RISHU072",
+    "email": "rishurajan102030@gmail.com",
+    "password": "rishu"
+  },
+  {
+    "id": 2,
+    "name": "rishu",
+    "email": "rishu@gmail.com",
+    "password": "$2b$10$gtrrfSOkP.aV.ldJbUd2mugE5KjDCdti922g6BjpPXr4/x/e8m3oO"
+  }
+]
