@@ -2,12 +2,15 @@ const http = require('http')
 const fs = require('fs')
 const loginpage= fs.readFileSync('login.html','utf-8')
 const homepage = fs.readFileSync('home.html','utf-8')
-const coursespage = fs.readFileSync('courses.html','utf-8')
-const allcourses = fs.readFileSync('courses.json','utf-8')
-const members = fs.readFileSync('instructors.json','utf-8')
+const coursespage = fs.readFileSync('course.html','utf-8')
+const allcourses = fs.readFileSync('data.json','utf-8')
+const members = fs.readFileSync('instructor.json','utf-8')
 const registerpage = fs.readFileSync('register.html','utf-8')
-let usersarray = JSON.parse(fs.readFileSync('users.json','utf-8'))
+let usersarray = JSON.parse(fs.readFileSync('user.json','utf-8'))
 const cookieparser = require('cookie-parser')
+
+const jwt=require('jsonwebtoken')
+const chabi="mynameissuresh"
 const express = require('express')
 
 const server = express();
@@ -15,6 +18,14 @@ const server = express();
 server.use(express.json({ limit: '100kb' }));
 server.use(express.urlencoded({ extended: true }));
 server.use(cookieparser())
+
+server.use('/home',(req,res,next)=>{
+    if(req.cookies){
+        next()
+    }else{
+        res.redirect('/login')
+    }
+})
 
 server.get('/register',(req,res)=>{
     res.send(registerpage)
@@ -41,7 +52,9 @@ server.post('/login',(req,res)=>{
     let currentuser=usersarray.find(usr=>usr.email ==req.body.useremail)
     if(currentuser!=undefined){
         if(currentuser.password==req.body.userpassword){
-            res.cookie('useremail',currentuser.email,{maxAge:30000,sameSite:'strict'})
+            let dibba=jwt.sign({useremail:currentuser.email},chabi,{expiresIn:'1d'})
+            res.cookie('jwttoken', dibba, {maxAge:30000, httpOnly:true})
+            // res.cookie('useremail',currentuser.email,{maxAge:30000,sameSite:'strict'})
             res.send("Login succesfull")
         }
         else{
@@ -58,8 +71,10 @@ res.send(loginpage)
 })
 
 
+
+
 server.get('/home',(req,res)=>{
-    res.send("bhagatshing")
+    res.send(homepage)
 })
 
 server.get('/courses',(req,res)=>{
