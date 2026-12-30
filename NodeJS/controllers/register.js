@@ -1,4 +1,3 @@
-
 const fs = require('fs')
 let usersarray = JSON.parse(fs.readFileSync('users.json','utf-8'))
 
