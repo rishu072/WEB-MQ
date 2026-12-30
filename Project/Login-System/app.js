@@ -3,12 +3,15 @@ const express = require('express');
 
 const server = express();
 
-sever.set('view engine', 'ejs');
+server.set('view engine', 'ejs');
 
-server.get('/', (req, res) => {
+server.get('/home', (req, res) => {
     res.render('home.ejs');
-})
+});
+server.get('/course', (req, res) => {
+    res.render('course.ejs');
+});
 
 server.listen(3000, () => {
     console.log('Server is running on port 3000');
-})
+});
