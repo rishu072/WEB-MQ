@@ -9,7 +9,7 @@ server.get('/home', (req, res) => {
     res.render('home.ejs');
 });
 server.get('/course', (req, res) => {
-    res.render('course.ejs');
+    res.render('course.ejs',{name:"rishu"});
 });
 
 server.listen(3000, () => {
