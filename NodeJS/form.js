@@ -1,5 +1,6 @@
 const http = require('http')
 const fs = require('fs')
+const path = require('path')
 const publicDir = path.join(__dirname, 'public')
 const loginpage= fs.readFileSync(path.join(publicDir, 'login.html'),'utf-8')
 const homepage = fs.readFileSync(path.join(publicDir, 'home.html'),'utf-8')
@@ -20,7 +21,6 @@ let orders=fs.readFileSync('enrollment.json','utf-8')
 
 const server = express();
 
-server.use(express.static(publicDir));
 server.use(express.json({ limit: '100kb' }));
 server.use(express.urlencoded({ extended: true }));
 server.use(cookieparser())
@@ -43,6 +43,12 @@ server.use('/home',(req,res,next)=>{
 
 server.get('/register',(req,res)=>{
     res.send(registerpage)
+})
+server.get('/home.js',(req,res)=>{
+    res.sendFile(path.join(publicDir, 'home.js'))
+})
+server.get('/course.js',(req,res)=>{
+    res.sendFile(path.join(publicDir, 'course.js'))
 })
 server.get('/',(req,res)=>{
     res.redirect('/home')

@@ -23,6 +23,8 @@ const coursepage = fs.readFileSync(path.join(__dirname, "public", "course.html")
 const privacypage = fs.readFileSync(path.join(__dirname, "public", "preivacy.html"), "utf-8");
 const teampage = fs.readFileSync(path.join(__dirname, "public", "team.html"), "utf-8");
 const profilepage = fs.readFileSync(path.join(__dirname, "public", "profile.html"), "utf-8");
+const homeScript = fs.readFileSync(path.join(__dirname, "public", "home.js"), "utf-8");
+const courseScript = fs.readFileSync(path.join(__dirname, "public", "course.js"), "utf-8");
 const data = fs.readFileSync(path.join(__dirname, "data.json"), "utf-8");
 
 
@@ -52,6 +54,14 @@ const server = http.createServer((req,res)=>{
     else if(req.url == "/team"){
         res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
         res.end(teampage);
+    }
+    else if(req.url == "/home.js"){
+        res.writeHead(200, {"Content-Type": "text/javascript; charset=utf-8"});
+        res.end(homeScript);
+    }
+    else if(req.url == "/course.js"){
+        res.writeHead(200, {"Content-Type": "text/javascript; charset=utf-8"});
+        res.end(courseScript);
     }
     else if(req.url == "/profile"){
         res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
