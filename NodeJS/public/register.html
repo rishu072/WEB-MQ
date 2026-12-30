@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+</head>
+<body>
+    <form action="/register" method="post">
+        <h1>Register</h1>
+        <input type="text" name="username" required>
+        <input type="email" name="useremail" required>
+        <input type="password" name="userpassword" minlength="8" required>
+        <button>Submit</button>
+        <p>Already registered? <a href="/login">Log in</a></p>
+        <p><a href="/home">Back to home</a></p>
+    </form>
+</body>
+</html>

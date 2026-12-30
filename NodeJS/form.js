@@ -1,12 +1,13 @@
 const http = require('http')
 const fs = require('fs')
-const loginpage= fs.readFileSync('login.html','utf-8')
-const homepage = fs.readFileSync('home.html','utf-8')
-const coursespage = fs.readFileSync('course.html','utf-8')
-const profilepage = fs.readFileSync('profile.html','utf-8')
+const publicDir = path.join(__dirname, 'public')
+const loginpage= fs.readFileSync(path.join(publicDir, 'login.html'),'utf-8')
+const homepage = fs.readFileSync(path.join(publicDir, 'home.html'),'utf-8')
+const coursespage = fs.readFileSync(path.join(publicDir, 'course.html'),'utf-8')
+const profilepage = fs.readFileSync(path.join(publicDir, 'profile.html'),'utf-8')
 const allcourses = fs.readFileSync('data.json','utf-8')
 const members = fs.readFileSync('instructor.json','utf-8')
-const registerpage = fs.readFileSync('register.html','utf-8')
+const registerpage = fs.readFileSync(path.join(publicDir, 'register.html'),'utf-8')
 // let usersarray = JSON.parse(fs.readFileSync('users.json','utf-8'))
 const cookieparser = require('cookie-parser')
 const bcrypt=require('bcrypt')
@@ -19,6 +20,7 @@ let orders=fs.readFileSync('enrollment.json','utf-8')
 
 const server = express();
 
+server.use(express.static(publicDir));
 server.use(express.json({ limit: '100kb' }));
 server.use(express.urlencoded({ extended: true }));
 server.use(cookieparser())
@@ -42,6 +44,9 @@ server.use('/home',(req,res,next)=>{
 server.get('/register',(req,res)=>{
     res.send(registerpage)
 })
+server.get('/',(req,res)=>{
+    res.redirect('/home')
+})
 server.post('/register',register)
 server.post('/login',login)
 
@@ -54,7 +59,16 @@ server.get('/home',(req,res)=>{
 })
 
 server.get('/courses',(req,res)=>{
-    res.send(fs.readFileSync('course.html','utf-8'))
+    res.send(coursespage)
+})
+server.get('/about',(req,res)=>{
+    res.sendFile(path.join(publicDir, 'about.html'))
+})
+server.get('/privacy',(req,res)=>{
+    res.sendFile(path.join(publicDir, 'preivacy.html'))
+})
+server.get('/team',(req,res)=>{
+    res.sendFile(path.join(publicDir, 'team.html'))
 })
 server.get('/enrolluser',(req,res)=>{
     res.send("me aa gaya ")

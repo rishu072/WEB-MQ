@@ -17,12 +17,12 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const homepage = fs.readFileSync(path.join(__dirname, "home.html"), "utf-8");
-const aboutpage = fs.readFileSync(path.join(__dirname, "about.html"), "utf-8");
-const coursepage = fs.readFileSync(path.join(__dirname, "course.html"), "utf-8");
-const privacypage = fs.readFileSync(path.join(__dirname, "preivacy.html"), "utf-8");
-const teampage = fs.readFileSync(path.join(__dirname, "team.html"), "utf-8");
-const profilepage = fs.readFileSync(path.join(__dirname, "profile.html"), "utf-8");
+const homepage = fs.readFileSync(path.join(__dirname, "public", "home.html"), "utf-8");
+const aboutpage = fs.readFileSync(path.join(__dirname, "public", "about.html"), "utf-8");
+const coursepage = fs.readFileSync(path.join(__dirname, "public", "course.html"), "utf-8");
+const privacypage = fs.readFileSync(path.join(__dirname, "public", "preivacy.html"), "utf-8");
+const teampage = fs.readFileSync(path.join(__dirname, "public", "team.html"), "utf-8");
+const profilepage = fs.readFileSync(path.join(__dirname, "public", "profile.html"), "utf-8");
 const data = fs.readFileSync(path.join(__dirname, "data.json"), "utf-8");
 
 
