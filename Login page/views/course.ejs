@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses – Brightpath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><i></i>Brightpath</a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="courses.html" class="active">Courses</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#privacy">Privacy Policy</a>
+      <a href="index.html#team">Team</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="login" style="font-weight:600">Log in</a>
+      <a href="index.html#join" class="btn btn-primary">Sign up free</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Courses</p>
+      <h1>All courses</h1>
+      <p>Pick a course and start learning today. Every course includes short video lessons, hands-on projects and a certificate.</p>
+    </div>
+  </section>
+
+  <section class="listing">
+    <div class="wrap">
+      <p class="count">4 courses available</p>
+      <div class="grid">
+
+
+        <% allcourses.forEach((course)=>{ %>
+        <article class="course">
+          <div class="thumb" style="background:#3b5bdb">Py<span class="level">Beginner</span></div>
+          <div class="cbody">
+            <span class="cat">Tech</span>
+            <h3><%= course.name %></h3>
+            <p class="desc"><%= course.description %></p>
+            <div class="by"><span class="av" style="background:#3b5bdb">AM</span><%= course.category %></div>
+            <div class="facts"><span class="rate">★ 4.8</span><span><%= course.lessons %></span><span><%= course.duration %></span></div>
+            <div class="foot"><span class="price">₹<%= course.price %><small>₹999</small></span><button class="btn btn-primary enroll" data-name="Python for Beginners">Enroll now</button></div>
+          </div>
+        </article>
+       <%}) %>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="help">
+    <div class="wrap">
+      <div><h2 style="font-size:1.4rem">Not sure where to start?</h2><p>Tell us your goal and we will suggest a course.</p></div>
+      <a href="index.html#join" class="btn btn-ghost">Get a recommendation</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><a href="index.html" class="logo" style="color:#fff"><i></i>Brightpath</a><p style="margin-top:14px;max-width:34ch">Practical online learning for people who want to grow, one lesson at a time.</p></div>
+      <div><h4>Learn</h4><ul><li><a href="courses.html">Courses</a></li><li><a href="courses.html">Tech</a></li><li><a href="courses.html">Design</a></li><li><a href="courses.html">Business</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#team">Team</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Help centre</a></li><li><a href="#">Contact</a></li><li><a href="index.html#privacy">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Brightpath Learning Pvt. Ltd.</span><span>Made for curious people everywhere</span></div>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+
+</script>
+</body>
+</html>
