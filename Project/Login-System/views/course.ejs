@@ -133,53 +133,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.92);backdro
       <p class="count">4 courses available</p>
       <div class="grid">
 
+
+        <% allcourses.forEach((course)=>{ %>
         <article class="course">
           <div class="thumb" style="background:#3b5bdb">Py<span class="level">Beginner</span></div>
           <div class="cbody">
             <span class="cat">Tech</span>
-            <h3>Python for Beginners</h3>
-            <p class="desc">Learn the basics of programming by building small, useful projects from scratch.</p>
-            <div class="by"><span class="av" style="background:#3b5bdb">AM</span>Aarav Mehta</div>
-            <div class="facts"><span class="rate">★ 4.8</span><span>10 lessons</span><span>6 hours</span></div>
-            <div class="foot"><span class="price">₹499<small>₹999</small></span><button class="btn btn-primary enroll" data-name="Python for Beginners">Enroll now</button></div>
+            <h3><%= course.name %></h3>
+            <p class="desc"><%= course.description %></p>
+            <div class="by"><span class="av" style="background:#3b5bdb">AM</span><%= course.category %></div>
+            <div class="facts"><span class="rate">★ 4.8</span><span><%= course.lessons %></span><span><%= course.duration %></span></div>
+            <div class="foot"><span class="price">₹<%= course.price %><small>₹999</small></span><button class="btn btn-primary enroll" data-name="Python for Beginners">Enroll now</button></div>
           </div>
         </article>
-
-        <article class="course">
-          <div class="thumb" style="background:#f0657f">UX<span class="level">Beginner</span></div>
-          <div class="cbody">
-            <span class="cat">Design</span>
-            <h3>UX Design Fundamentals</h3>
-            <p class="desc">Understand users, sketch ideas and test simple prototypes like a working designer.</p>
-            <div class="by"><span class="av" style="background:#f0657f">IV</span>Isha Verma</div>
-            <div class="facts"><span class="rate">★ 4.9</span><span>12 lessons</span><span>8 hours</span></div>
-            <div class="foot"><span class="price">₹699<small>₹1,299</small></span><button class="btn btn-primary enroll" data-name="UX Design Fundamentals">Enroll now</button></div>
-          </div>
-        </article>
-
-        <article class="course">
-          <div class="thumb" style="background:#e8590c">Mk<span class="level">Intermediate</span></div>
-          <div class="cbody">
-            <span class="cat">Business</span>
-            <h3>Digital Marketing Essentials</h3>
-            <p class="desc">Plan campaigns, write better content and measure what works across search and social.</p>
-            <div class="by"><span class="av" style="background:#e8590c">KD</span>Karan Desai</div>
-            <div class="facts"><span class="rate">★ 4.5</span><span>9 lessons</span><span>5 hours</span></div>
-            <div class="foot"><span class="price">₹599<small>₹1,099</small></span><button class="btn btn-primary enroll" data-name="Digital Marketing Essentials">Enroll now</button></div>
-          </div>
-        </article>
-
-        <article class="course">
-          <div class="thumb" style="background:#7048e8">En<span class="level">All levels</span></div>
-          <div class="cbody">
-            <span class="cat">Languages</span>
-            <h3>Spoken English Confidence</h3>
-            <p class="desc">Practice real conversations for work and daily life, and speak up without hesitation.</p>
-            <div class="by"><span class="av" style="background:#7048e8">PN</span>Priya Nair</div>
-            <div class="facts"><span class="rate">★ 4.8</span><span>14 lessons</span><span>7 hours</span></div>
-            <div class="foot"><span class="price">Free</span><button class="btn btn-primary enroll" data-name="Spoken English Confidence">Enroll now</button></div>
-          </div>
-        </article>
+       <%}) %>
 
       </div>
     </div>
@@ -206,5 +173,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.92);backdro
 </footer>
 
 <div id="toast" role="status"></div>
+
+<script>
+
+</script>
 </body>
 </html>

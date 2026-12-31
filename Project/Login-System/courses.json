@@ -7,7 +7,8 @@
     "instructor": "Aarav Mehta",
     "category": "Tech",
     "level": "Beginner",
-    "duration": "6 hours"
+    "duration": "6 hours",
+    "color": "#3b5bdb"
   },
   {
     "courseid": 2,
@@ -17,7 +18,8 @@
     "instructor": "Isha Verma",
     "category": "Design",
     "level": "Beginner",
-    "duration": "8 hours"
+    "duration": "8 hours",
+    "color": "#f0657f"
   },
   {
     "courseid": 3,
@@ -27,7 +29,8 @@
     "instructor": "Karan Desai",
     "category": "Business",
     "level": "Intermediate",
-    "duration": "5 hours"
+    "duration": "5 hours",
+    "color": "#e8590c"
   },
   {
     "courseid": 4,
@@ -37,7 +40,8 @@
     "instructor": "Priya Nair",
     "category": "Languages",
     "level": "All levels",
-    "duration": "7 hours"
+    "duration": "7 hours",
+    "color": "#7048e8"
   },
   {
     "courseid": 5,
@@ -47,6 +51,7 @@
     "instructor": "Rohan Shah",
     "category": "Business",
     "level": "Beginner",
-    "duration": "4 hours"
+    "duration": "4 hours",
+    "color": "#14816a"
   }
 ]
