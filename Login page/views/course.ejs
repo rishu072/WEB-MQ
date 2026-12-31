@@ -20,6 +20,16 @@
       <a href="index.html#privacy">Privacy Policy</a>
       <a href="index.html#team">Team</a>
     </nav>
+
+    <% if (isloggedin) { %>
+      <h1><%= user.name %></h1>
+    <% } else { %>
+      <div class="nav-cta">
+        <a href="/logout" class="login" style="font-weight:600">Log out</a>
+        <a href="/profile" class="btn btn-primary">Profile</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      </div>
+    <% } %>
     <div class="nav-cta">
       <a href="#" class="login" style="font-weight:600">Log in</a>
       <a href="index.html#join" class="btn btn-primary">Sign up free</a>
