@@ -7,35 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/courses.css">
 </head>
 <body>
 
 <header>
-  <div class="wrap nav">
-    <a href="index.html" class="logo"><i></i>Brightpath</a>
-    <nav class="links" id="menu" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="courses.html" class="active">Courses</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#privacy">Privacy Policy</a>
-      <a href="index.html#team">Team</a>
-    </nav>
+<%- include('partials/nav.ejs') %>
 
-    <% if (isloggedin) { %>
-      <h1><%= user.name %></h1>
-    <% } else { %>
-      <div class="nav-cta">
-        <a href="/logout" class="login" style="font-weight:600">Log out</a>
-        <a href="/profile" class="btn btn-primary">Profile</a>
-        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-      </div>
-    <% } %>
-    <div class="nav-cta">
-      <a href="#" class="login" style="font-weight:600">Log in</a>
-      <a href="index.html#join" class="btn btn-primary">Sign up free</a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    </div>
-  </div>
 </header>
 
 <main>
@@ -80,18 +58,8 @@
 </main>
 
 <footer class="site">
-  <div class="wrap">
-    <div class="f-top">
-      <div><a href="index.html" class="logo" style="color:#fff"><i></i>Brightpath</a><p style="margin-top:14px;max-width:34ch">Practical online learning for people who want to grow, one lesson at a time.</p></div>
-      <div><h4>Learn</h4><ul><li><a href="courses.html">Courses</a></li><li><a href="courses.html">Tech</a></li><li><a href="courses.html">Design</a></li><li><a href="courses.html">Business</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#team">Team</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></div>
-      <div><h4>Support</h4><ul><li><a href="#">Help centre</a></li><li><a href="#">Contact</a></li><li><a href="index.html#privacy">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul></div>
-    </div>
-    <div class="copy"><span>© 2026 Brightpath Learning Pvt. Ltd.</span><span>Made for curious people everywhere</span></div>
-  </div>
+<%- include('partials/footer.ejs') %>
 </footer>
-
-<div id="toast" role="status"></div>
 
 <script>
 
