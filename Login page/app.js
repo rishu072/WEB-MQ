@@ -1,50 +1,60 @@
-const path = require('path')
-const express = require('express')
-const fs = require('fs')
-const cookieParser = require('cookie-parser')
-const jwt = require('jsonwebtoken')
+const express=require('express')
+const server=express()
+const login=require('./controllers/login')
+const register=require('./controllers/register')
+const fs=require('fs')
+const jwt=require('jsonwebtoken')
+const cookieparser=require('cookie-parser')
+const chabi="mynameissuresh"
+    const courses=JSON.parse(fs.readFileSync('./courses.json', 'utf-8'))
+let user=JSON.parse(fs.readFileSync('./user.json', 'utf-8'))
+server.use(express.json({ limit: '100kb' }));
+server.use(cookieparser())
 
-const server = express()
-const jwtSecret = process.env.JWT_SECRET || 'mynameissuresh'
-const instructor = JSON.parse(fs.readFileSync(path.join(__dirname, 'Instructor.json'), 'utf-8'))
-
-server.set('views', path.join(__dirname, 'views'))
-server.set('view engine', 'ejs')
+server.set('view engine','ejs')
+server.use(express.static('public'))
 server.use(express.urlencoded({ extended: true }))
-server.use(cookieParser())
-
-server.use(express.static(path.join(__dirname, 'public')))
-
-server.get('/', (req, res) => {
-    res.send("Welcome")
+server.get('/',(req,res)=>{
+   res.send("Welcome");
 })
-
-server.get('/login', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'NodeJS', 'public', 'login.html'))
+server.get('/login',(req, res)=>{
+    res.render('login.ejs')
 })
-
-server.get('/course', (req, res) => {
-    const courses = JSON.parse(fs.readFileSync(path.join(__dirname, 'courses.json'), 'utf-8'))
-    res.render('course.ejs', { allcourses: courses, isloggedin: false, user: {} })
-})
-
-server.get('/home', (req, res) => {
-    if (req.cookies.jwttoken !== undefined) {
-        try {
-            const jwtunbox = jwt.verify(req.cookies.jwttoken, jwtSecret)
-            res.render('home.ejs', { instructors: instructor, user: jwtunbox })
-        } catch (error) {
-            res.redirect('/login')
-        }
-    } else {
-        res.redirect('/login')
+server.get('/courses',(req, res)=>{   
+    //  let user=null
+    let islogged=false
+    if(req.cookies.jwttoken!=undefined){
+        const jwttoken=jwt.verify(req.cookies.jwttoken,chabi)
+        const users=JSON.parse(fs.readFileSync('./user.json', 'utf-8'))
+        user=users.find(u=>u.email==jwttoken.email)
+        islogged=true
     }
+    const instructor=JSON.parse(fs.readFileSync('./instructor.json', 'utf-8'))
+    res.render('courses.ejs',{instructors:instructor,users:user,islogged:islogged,allcourses:courses})
+    
 })
 
-server.get('/register', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'NodeJS', 'public', 'register.html'))
+server.get('/home',(req, res)=>{
+    let user=null
+    let islogged=false
+    if(req.cookies.jwttoken!=undefined){
+        const jwttoken=jwt.verify(req.cookies.jwttoken,chabi)
+        const users=JSON.parse(fs.readFileSync('./user.json', 'utf-8'))
+        user=users.find(u=>u.email==jwttoken.email)
+        islogged=true
+    }
+    const instructor=JSON.parse(fs.readFileSync('./instructor.json', 'utf-8'))
+    res.render('home.ejs',{instructors:instructor,users:user,islogged:islogged})
 })
 
-server.listen(5000, () => {
+
+server.get('/register',(req, res)=>{
+    res.render('register.ejs')
+})
+server.post('/register',register)
+
+server.post('/login',login)
+
+server.listen(5000,()=>{
     console.log("http://localhost:5000")
 })
