@@ -40,7 +40,7 @@
             <p class="desc"><%= course.description %></p>
             <div class="by"><span class="av" style="background:#3b5bdb">AM</span><%= course.category %></div>
             <div class="facts"><span class="rate">★ 4.8</span><span><%= course.lessons %></span><span><%= course.duration %></span></div>
-            <div class="foot"><span class="price">₹<%= course.price %><small>₹999</small></span><a href="/enrolluser " <button class="btn btn-primary enroll" data-name="Python for Beginners">Enroll now</button></div>
+            <div class="foot"><span class="price">₹<%= course.price %><small>₹999</small></span><a href="/enrolluser/<%= course.courseid %>" class="btn btn-primary enroll" data-name="<%= course.name %>">Enroll now</a></div>
           </div>
         </article>
        <%}) %>
