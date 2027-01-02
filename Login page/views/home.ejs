@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightpath – Learn skills that move your career forward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<header>
+<%- include('partials/nav.ejs', {islogged: islogged, users: users}) %>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Learn new skills at your own pace, from people who do the work.</h1>
+      <p class="lead">Over 1,200 short, practical courses in tech, design, business and languages. Start free, finish with a certificate.</p>
+      <form class="search" id="searchForm" role="search">
+        <input type="search" id="q" placeholder="What do you want to learn?" aria-label="Search courses">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <p class="hero-links">Popular: <button type="button" data-q="Python">Python</button><button type="button" data-q="UX">UX design</button><button type="button" data-q="Excel">Excel</button></p>
+      <div class="stats">
+        <div><b data-count="250000">0</b><span>active learners</span></div>
+        <div><b data-count="1200">0</b><span>expert-led courses</span></div>
+        <div><b data-count="94">0</b><span>% finish what they start</span></div>
+      </div>
+    </div>
+    <div class="lesson" aria-label="Sample lesson">
+      <div class="float b">New: AI for Everyone</div>
+      <div class="top"><strong>Continue learning</strong><span class="pill">Lesson 6 of 10</span></div>
+      <div class="screen"><button class="play" aria-label="Play preview"></button></div>
+      <h3>Python for Beginners</h3>
+      <small>with Aarav Mehta · 12 min left today</small>
+      <div class="bar"><i id="bar" data-w="60%"></i></div>
+      <div class="float a">🔥 7-day streak</div>
+    </div>
+  </div>
+</section>
+
+<div class="partners">
+  <div class="wrap">
+    <p>Trusted by learners at</p>
+    <span>Infosys</span><span>Wipro</span><span>Flipkart</span><span>Deloitte</span><span>Zomato</span>
+  </div>
+</div>
+
+<section id="courses">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Find a course to start today</h2><p class="sub">Every course has short video lessons, hands-on projects and a certificate.</p></div>
+      <a href="#" class="btn btn-ghost">Browse all courses</a>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Course categories">
+      <button class="tab" role="tab" aria-selected="true" data-cat="All">All</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="Tech">Tech</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="Design">Design</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="Business">Business</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="Languages">Languages</button>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>About Brightpath</h2>
+    <p class="sub">We started Brightpath to make practical learning simple and affordable. Built for people who study after work, between classes or on the commute.</p>
+    <div class="f-grid">
+      <div class="feat"><div class="ic" style="background:var(--brand)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Lessons under 10 minutes</h3><p>Short videos with quick quizzes, so you can learn in any gap in your day.</p></div>
+      <div class="feat"><div class="ic" style="background:var(--mint)"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg></div><h3>Learn from practitioners</h3><p>Instructors are working engineers, designers and managers who teach what they use.</p></div>
+      <div class="feat"><div class="ic" style="background:var(--rose)"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/></svg></div><h3>Certificates employers know</h3><p>Finish a course, share your certificate on LinkedIn and show real project work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>Meet the team</h2>
+    <p class="sub">A small group of educators, engineers and designers who care about how people learn.</p>
+    <div class="team-grid">
+      <% instructors.forEach((team)=>{ %>
+
+     
+      <div class="member"><div class="pic" style="background:var(--brand)">AM</div><h3><%=team.name %></h3><div class="role"><%=team.post %></div><p><%=team.description %></p></div>
+      <!-- <div class="member"><div class="pic" style="background:var(--mint)">IV</div><h3><%=team.name %></h3><div class="role"><%=team.post %></div><p><%=team.description %></p></div> -->
+      <!-- <div class="member"><div class="pic" style="background:var(--rose)">NK</div><h3><%=team.name %></h3><div class="role"><%=team.post %></div><p><%=team.description %></p></div> -->
+      <!-- <div class="member"><div class="pic" style="background:#e8590c">RS</div><h3><%=team.name %></h3><div class="role"><%=team.post %></div><p><%=team.description %></p></div> -->
+    <% }) %>
+    </div>
+  </div>
+</section>
+
+<section id="stories" style="padding-top:0">
+  <div class="wrap t-box">
+    <div>
+      <h2>Real learners, real results</h2>
+      <p class="sub">Join thousands who changed careers or got promoted after learning with us.</p>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="quote" aria-live="polite">
+      <blockquote id="qt"></blockquote>
+      <div class="q-by"><span class="av" id="qa"></span><span><b id="qn"></b><span id="qr"></span></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="join" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Start your first course free</h2>
+      <p>Get weekly study tips and new course alerts. No spam, unsubscribe anytime.</p>
+      <form class="news" id="news" novalidate>
+        <input type="email" id="email" placeholder="Enter your email" aria-label="Email address" required>
+        <button class="btn" type="submit">Join free</button>
+      </form>
+      <div id="msg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <h2>Privacy Policy</h2>
+    <p class="updated">Last updated: December 2026</p>
+    <details open><summary>What we collect</summary><p>Your name, email address and course progress when you create an account, plus basic usage data that helps us improve the site.</p></details>
+    <details><summary>How we use your data</summary><p>To run your account, track your learning, send updates you have asked for, and improve our courses. We never sell your personal data.</p></details>
+    <details><summary>Cookies</summary><p>We use essential cookies to keep you signed in and optional analytics cookies to understand how the site is used. You can turn optional cookies off in your browser.</p></details>
+    <details><summary>Your rights</summary><p>You can view, correct or delete your data at any time. Write to privacy@brightpath.example and we will reply within 30 days.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+<%- include('partials/footer.ejs') %>
+</footer>
+
+</body>
+</html>

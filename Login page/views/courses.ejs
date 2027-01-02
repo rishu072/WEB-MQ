@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses – Brightpath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/courses.css">
+</head>
+<body>
+
+<header>
+<%- include('partials/nav.ejs') %>
+
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Courses</p>
+      <h1>All courses</h1>
+      <p>Pick a course and start learning today. Every course includes short video lessons, hands-on projects and a certificate.</p>
+    </div>
+  </section>
+
+  <section class="listing">
+    <div class="wrap">
+      <p class="count">4 courses available</p>
+      <div class="grid">
+
+
+        <% allcourses.forEach((course)=>{ %>
+        <article class="course">
+          <div class="thumb" style="background:#3b5bdb">Py<span class="level">Beginner</span></div>
+          <div class="cbody">
+            <span class="cat">Tech</span>
+            <h3><%= course.name %></h3>
+            <p class="desc"><%= course.description %></p>
+            <div class="by"><span class="av" style="background:#3b5bdb">AM</span><%= course.category %></div>
+            <div class="facts"><span class="rate">★ 4.8</span><span><%= course.lessons %></span><span><%= course.duration %></span></div>
+            <div class="foot"><span class="price">₹<%= course.price %><small>₹999</small></span><a href="/enrolluser " <button class="btn btn-primary enroll" data-name="Python for Beginners">Enroll now</button></div>
+          </div>
+        </article>
+       <%}) %>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="help">
+    <div class="wrap">
+      <div><h2 style="font-size:1.4rem">Not sure where to start?</h2><p>Tell us your goal and we will suggest a course.</p></div>
+      <a href="index.html#join" class="btn btn-ghost">Get a recommendation</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+<%- include('partials/footer.ejs') %>
+</footer>
+
+<!-- <div id="toast" role="status"></div> -->
+
+<script>
+
+</script>
+</body>
+</html>
