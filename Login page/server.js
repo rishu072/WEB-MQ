@@ -9,9 +9,11 @@ const bcrypt=require('bcrypt')
 const chabi="mynameissuresh"
 const courses=JSON.parse(fs.readFileSync('./courses.json', 'utf-8'))
 const mongoose=require('mongoose')
+const User=require('./Models/userschema')
 let user=JSON.parse(fs.readFileSync('./user.json', 'utf-8'))
 server.use(express.json({ limit: '100kb' }));
 server.use(cookieparser())
+
 
 server.set('view engine','ejs')
 server.use(express.static('public'))
@@ -85,18 +87,17 @@ server.post('/register',register)
 server.post('/login',login)
 
 server.post("/userregister",async (req,res)=>{
-    const userserr = JSON.parse(fs.readFileSync('./user.json', 'utf-8'))
+    const userserr = JSON.parse(users)
     const hash = bcrypt.hashSync(req.body.password, 10);
-    const newuser={
+    const newuser=new User({
         name:req.body.username,
         password:hash
-    }
-    userserr.push(newuser)
-    fs.writeFileSync('./user.json',JSON.stringify(userserr))
-    res.redirect('/login')
+    })
+    await newuser.save()
+    
 })
 
-mongoose.connect('mongodb://localhost:27017/brightpath_db').then(()=>{
+mongoose.connect('mongodb://localhost:27017/brightpath_db').then((err, res)=>{
     console.log("connected to mongodb")
 })
 
