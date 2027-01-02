@@ -7,6 +7,7 @@ const jwt=require('jsonwebtoken')
 const cookieparser=require('cookie-parser')
 const chabi="mynameissuresh"
 const courses=JSON.parse(fs.readFileSync('./courses.json', 'utf-8'))
+const mongoose=require('mongoose')
 let user=JSON.parse(fs.readFileSync('./user.json', 'utf-8'))
 server.use(express.json({ limit: '100kb' }));
 server.use(cookieparser())
@@ -70,6 +71,10 @@ server.get('/register',(req, res)=>{
 server.post('/register',register)
 
 server.post('/login',login)
+
+mongoose.connect('mongodb://localhost:27017/brightpath_db').then(()=>{
+    console.log("connected to mongodb")
+})
 
 server.listen(5000,()=>{
     console.log("http://localhost:5000")
